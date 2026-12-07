@@ -1,0 +1,41 @@
+import java.util.*;
+
+class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter data: ");
+        String data = sc.next();
+
+        System.out.print("Enter generator: ");
+        String gen = sc.next();
+
+        StringBuilder sb = new StringBuilder(data);
+
+        for (int i = 1; i < gen.length(); i++) {
+            sb.append("0");
+        }
+
+        char[] arr = sb.toString().toCharArray();
+
+        for (int i = 0; i < data.length(); i++) {
+
+            if (arr[i] == '1') {
+
+                for (int j = 0; j < gen.length(); j++) {
+
+                    arr[i + j] =
+                        (arr[i + j] == gen.charAt(j)) ? '0' : '1';
+                }
+            }
+        }
+
+        String crc = new String(arr)
+                .substring(data.length());
+
+        System.out.println("CRC: " + crc);
+        System.out.println("Transmitted Data: " + data + crc);
+    }
+}
