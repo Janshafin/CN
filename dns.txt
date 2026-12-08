@@ -1,0 +1,51 @@
+
+import java.net.*;
+class DNSServer {
+    public static void main(String[] args) throws Exception {
+        DatagramSocket ds = new DatagramSocket(5000);
+        byte[] receive = new byte[1024];
+        DatagramPacket dp = new DatagramPacket(receive, receive.length);
+        System.out.println("DNS Server Waiting...");
+        ds.receive(dp);
+        String domain = new String(dp.getData(), 0, dp.getLength());
+        InetAddress ip = InetAddress.getByName(domain);
+        String result = ip.getHostAddress();
+        byte[] send = result.getBytes();
+        DatagramPacket reply = new DatagramPacket(
+            send, send.length,
+            dp.getAddress(), dp.getPort()
+        );
+        ds.send(reply);
+        System.out.println("IP Address: " + result);
+        ds.close();
+    }
+}
+
+
+
+import java.net.*;
+import java.util.*;
+class DNSClient {
+    public static void main(String[] args) throws Exception {
+        DatagramSocket ds = new DatagramSocket();
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Domain Name: ");
+        String domain = sc.nextLine();
+        byte[] send = domain.getBytes();
+        InetAddress ip = InetAddress.getByName("localhost");
+        DatagramPacket dp = new DatagramPacket(
+            send, send.length, ip, 5000
+        );
+        ds.send(dp);
+        byte[] receive = new byte[1024];
+        DatagramPacket reply = new DatagramPacket(
+            receive, receive.length
+        );
+        ds.receive(reply);
+        String result = new String(
+            reply.getData(), 0, reply.getLength()
+        );
+        System.out.println("IP Address: " + result);
+       ds.close();
+    }
+}
