@@ -1,0 +1,84 @@
+import java.io.*;
+import java.net.*;
+
+class ChatClient {
+    public static void main(String[] args) throws Exception {
+
+        Socket s = new Socket("localhost", 5000);
+
+        BufferedReader in = new BufferedReader(
+            new InputStreamReader(s.getInputStream()));
+
+        PrintWriter out = new PrintWriter(
+            s.getOutputStream(), true);
+
+        BufferedReader keyboard = new BufferedReader(
+            new InputStreamReader(System.in));
+
+        String msg;
+
+        while (true) {
+            System.out.print("You: ");
+            msg = keyboard.readLine();
+
+            out.println(msg);
+
+            if (msg.equalsIgnoreCase("exit"))
+                break;
+
+            msg = in.readLine();
+
+            if (msg.equalsIgnoreCase("exit"))
+                break;
+import java.io.*;
+import java.net.*;
+
+class ChatServer {
+    public static void main(String[] args) throws Exception {
+
+        ServerSocket ss = new ServerSocket(5000);
+        System.out.println("Server waiting...");
+
+        Socket s = ss.accept();
+
+        BufferedReader in = new BufferedReader(
+            new InputStreamReader(s.getInputStream()));
+
+        PrintWriter out = new PrintWriter(
+            s.getOutputStream(), true);
+
+        BufferedReader keyboard = new BufferedReader(
+            new InputStreamReader(System.in));
+
+        String msg;
+
+        while (true) {
+            msg = in.readLine();
+
+            if (msg.equalsIgnoreCase("exit"))
+                break;
+
+            System.out.println("Client: " + msg);
+
+            System.out.print("You: ");
+            msg = keyboard.readLine();
+
+            out.println(msg);
+
+            if (msg.equalsIgnoreCase("exit"))
+                break;
+        }
+
+        s.close();
+        ss.close();
+    }
+}
+            System.out.println("Server: " + msg);
+        }
+
+        s.close();
+    }
+}
+
+
+
