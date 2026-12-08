@@ -1,0 +1,31 @@
+import java.io.*;
+import java.net.*;
+
+class WebClient {
+    public static void main(String[] args) throws Exception {
+
+        String host = "example.com";
+
+        Socket s = new Socket(host, 80);
+
+        PrintWriter out = new PrintWriter(
+            s.getOutputStream(), true);
+
+        BufferedReader in = new BufferedReader(
+            new InputStreamReader(s.getInputStream()));
+
+        out.print("GET / HTTP/1.1\r\n");
+        out.print("Host: " + host + "\r\n");
+        out.print("Connection: close\r\n");
+        out.print("\r\n");
+        out.flush();
+
+        String line;
+
+        while ((line = in.readLine()) != null) {
+            System.out.println(line);
+        }
+
+        s.close();
+    }
+}
